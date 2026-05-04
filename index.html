@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="images/favicon.png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="banner">
+    <a href="/" class="logo-link">
+      <img class="logo" src="images/generated-image-2026-04-22_21-58-46.png" alt="Visual ID logo" />
+    </a>
+    <div class="site-name">Visual ID</div>
+    <div class="spacer"></div>
+    <nav class="nav-links">
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-menu">
+        <a href="pages/design-guide.html">Design Guide</a>
+        <a href="pages/support.html">Support</a>
+        <a href="pages/privacy-policy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <h1>Built for <span id="rotating-headline" class="pill pill-rotating">Computer Vision Engineers</span></h1>
+      <script>
+        const words = ["Computer Vision Engineers", "Retail Store Managers", "ML Teams", "AI Product Builders", "Operations Leaders", "Automation Teams", "Data-Centric Organizations"];
+        const el = document.getElementById("rotating-headline");
+        let idx = 0;
+        setInterval(() => {
+          el.style.opacity = 0;
+          setTimeout(() => {
+            idx = (idx + 1) % words.length;
+            el.textContent = words[idx];
+            el.style.opacity = 1;
+          }, 350);
+        }, 2000);
+      </script>
+      <p id="hero-copy"></p>
+
+      <script>
+        const copies = [
+          `Use your live camera feed to select an object and automatically generate training data—so your team can stop labeling and start building better models faster.`,
+          `Visual ID helps you capture the most relevant data from real environments, reducing manual labeling overhead and improving model readiness.`,
+          `From store floors to production environments, Visual ID turns real-world object capture into scalable object detection training and real-time recognition.`
+        ];
+        document.getElementById("hero-copy").innerHTML = copies[Math.floor(Math.random() * copies.length)];
+      </script>
+    </section>
+
+    <section class="value-grid">
+      <article class="card">
+        <h2>Engineers face challenges in training robust models with incomplete datasets.</h2>
+        <p>Visual ID closes data gaps by turning live camera capture into structured training data, helping your models perform better in the environments that matter most.</p>
+        <p>Gain increased efficiency and scalability with end-to-end object detection training support.</p>
+        <div class="card-actions">
+          <a href="#" class="btn btn-primary">Boost Model Performance</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Tired of spending hours labeling images for machine learning?</h2>
+        <p>Use the Visual ID Mobile App to automatically generate training data from your live feed and dramatically reduce manual labeling overhead.</p>
+        <p>Focus your team on collecting relevant data instead of repetitive annotation tasks.</p>
+        <div class="card-actions">
+          <a href="#" class="btn btn-secondary">Start Free Trial</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Computer vision engineers face bottlenecks in data preparation for model training.</h2>
+        <p>Transform your workflow with automated data capture, object detection training services, and real-time object recognition capabilities.</p>
+        <p>Scale faster from prototype to production with less friction and more confidence.</p>
+        <div class="card-actions">
+          <a href="#" class="btn btn-primary">Transform Your Workflow</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('nav-menu--open');
+      toggle.classList.toggle('nav-toggle--open');
+    });
+  </script>
+</body>
+</html>

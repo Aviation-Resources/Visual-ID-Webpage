@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="images/favicon.png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Design Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="banner">
+    <a href="../index.html" class="logo-link" aria-label="Back to home page">
+      <img class="logo" src="../images/generated-image-2026-04-22_21-58-46.png" alt="Project primary logo" />
+    </a>
+    <div class="site-name">Project Name - Design guide</div>
+    <div class="spacer"></div>
+    <nav class="nav-links" aria-label="Design guide sections">
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-menu">
+        <a href="#hero">Hero</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#cards">Cards</a>
+        <a href="#form-inputs">Form Inputs</a>
+        <a href="#color-chips">Color Chips</a>
+        <a href="#fonts">Fonts</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section id="hero" class="hero">
+      <h1>Design with confidence <span id="rotating-headline" class="pill pill-rotating">Consistent UI</span></h1>
+      <p id="hero-copy">A minimal, token-driven system for building cohesive interfaces.</p>
+    </section>
+
+    <section id="buttons" class="section">
+      <h2>Buttons</h2>
+      <div class="button-row">
+        <button type="button" class="btn btn-primary">Primary</button>
+        <button type="button" class="btn btn-secondary">Secondary</button>
+        <button type="button" class="btn btn-accent">Accent</button>
+        <button type="button" class="btn btn-ghost">Ghost</button>
+        <button type="button" class="btn btn-disabled" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section id="cards" class="section">
+      <h2>Cards</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Default Card</h3>
+          <p>Surface for standard content and actions.</p>
+          <button type="button" class="btn btn-primary">Action</button>
+        </article>
+        <article class="card card-featured">
+          <h3>Featured Card</h3>
+          <p>Emphasized card with accent styling.</p>
+          <button type="button" class="btn btn-secondary">Learn more</button>
+        </article>
+        <article class="card card-muted">
+          <h3>Muted Card</h3>
+          <p>Lower contrast card for secondary information.</p>
+          <button type="button" class="btn btn-ghost">Details</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="form-inputs" class="section">
+      <h2>Form Inputs</h2>
+      <form class="form-showcase" action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" />
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option value="">Select one</option>
+          <option value="ui">UI Design</option>
+          <option value="ux">UX Writing</option>
+          <option value="dev">Development</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Type your message"></textarea>
+
+        <div class="checkbox-row">
+          <input id="updates" name="updates" type="checkbox" />
+          <label for="updates">Send me updates</label>
+        </div>
+      </form>
+    </section>
+
+    <section id="color-chips" class="section">
+      <h2>Color Chips</h2>
+
+      <h3>Primary Scale</h3>
+      <div class="chip-row">
+        <div class="color-chip" style="background:#E29070;"><span>#E29070</span></div>
+        <div class="color-chip" style="background:#BA7256;"><span>#BA7256</span></div>
+        <div class="color-chip" style="background:#D96B40;"><span>#D96B40</span></div>
+        <div class="color-chip" style="background:#773B23;"><span>#773B23</span></div>
+      </div>
+
+      <h3>Complementary Scale</h3>
+      <div class="chip-row">
+        <div class="color-chip" style="background:#5CAFCF;"><span>#5CAFCF</span></div>
+        <div class="color-chip" style="background:#458DA9;"><span>#458DA9</span></div>
+        <div class="color-chip" style="background:#2694BF;"><span>#2694BF</span></div>
+        <div class="color-chip" style="background:#155169;"><span>#155169</span></div>
+      </div>
+    </section>
+
+    <section id="fonts" class="section">
+      <h2>Fonts</h2>
+      <p>Font Family: Manrope</p>
+      <div class="font-samples">
+        <p style="font-family: Manrope, sans-serif; font-weight: 400;">Riverstone — 400 Regular</p>
+        <p style="font-family: Manrope, sans-serif; font-weight: 500;">Riverstone — 500 Medium</p>
+        <p style="font-family: Manrope, sans-serif; font-weight: 600;">Riverstone — 600 Semibold</p>
+        <p style="font-family: Manrope, sans-serif; font-weight: 700;">Riverstone — 700 Bold</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('nav-menu--open');
+      toggle.classList.toggle('nav-toggle--open');
+    });
+  </script>
+</body>
+</html>
